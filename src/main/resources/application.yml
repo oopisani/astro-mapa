@@ -48,3 +48,8 @@ bucket4j:
 app:
   security:
     admin-key: ${ADMIN_KEY}
+
+spring-doc:
+  paths-to-match: /api/**/v1/**
+  swagger-ui:
+    use-root-path: true

@@ -18,7 +18,7 @@ public class DockerController {
     private InstanceInformationService service;
 
     // http://localhost/
-    @GetMapping(path = "/")
+    @GetMapping(path = "/status")
     public String imUpAndRunning() { return "{healthy:true}";
     }
 
