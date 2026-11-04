@@ -6,6 +6,8 @@ import br.com.oopisani.astro_mapa.exception.RequiredObjectIsNullException;
 import br.com.oopisani.astro_mapa.exception.ResourceNotFoundException;
 import br.com.oopisani.astro_mapa.model.Pin;
 import br.com.oopisani.astro_mapa.repository.PinRepository;
+import org.jsoup.Jsoup;
+import org.jsoup.safety.Safelist;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,6 +29,11 @@ public class PinServices {
     @Autowired
     PinRepository repository;
 
+    // Método auxiliar que limpa qualquer HTML/Script do texto (evita erro se o campo vier nulo)
+    private String sanitize(String texto) {
+        return texto != null ? Jsoup.clean(texto, Safelist.none()) : null;
+    }
+
     private static ResourceNotFoundException get() {
         return new ResourceNotFoundException("No records found for this ID");
     }
@@ -34,7 +41,6 @@ public class PinServices {
     public List<PinDTO> findAll() {
         logger.info("Finding all Pins!");
         var pins = parseListObjects(repository.findAll(), PinDTO.class);
-//        books.forEach(this::addHateoasLinks);
         pins.forEach(this::addHateoasLinks);
         return pins;
     }
@@ -54,6 +60,10 @@ public class PinServices {
         logger.info("Creating one Pin!");
 
         var entity = parseObject(pin, Pin.class);
+
+        entity.setName(sanitize(entity.getName()));
+        entity.setSignificantMoment(sanitize(entity.getSignificantMoment()));
+
         var dto = parseObject(repository.save(entity), PinDTO.class);
         addHateoasLinks(dto);
         return dto;
@@ -72,8 +82,9 @@ public class PinServices {
         entity.setLatitude(pin.getLatitude());
         entity.setLocationType(pin.getLocationType());
         entity.setLongitude(pin.getLongitude());
-        entity.setName(pin.getName());
-        entity.setSignificantMoment(pin.getSignificantMoment());
+        // Limpa também caso alguém tente injetar código ao editar o Pin:
+        entity.setName(sanitize(pin.getName()));
+        entity.setSignificantMoment(sanitize(pin.getSignificantMoment()));
         entity.setStarVisibility(pin.getStarVisibility());
         entity.setUapSighting(pin.getUapSighting());
         entity.setUapSightingDateTime(pin.getUapSightingDateTime());

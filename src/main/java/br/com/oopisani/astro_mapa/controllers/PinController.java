@@ -39,6 +39,7 @@ public class PinController {
     }
 
     //"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
     // Não precisamos mais do value pois esse parâmetro do create é passado através do BODY
     @PostMapping(produces = {MediaType.APPLICATION_JSON_VALUE,
             MediaType.APPLICATION_XML_VALUE,

@@ -16,6 +16,11 @@ spring:
 
   flyway:
     enabled: true
+  cache:
+    type: jcache
+    jcache:
+      provider: com.github.benmanes.caffeine.jcache.spi.CaffeineCachingProvider
+    cache-names: pinsCache
 
 
 cors:
@@ -25,3 +30,21 @@ logging:
   level:
     root: INFO
     org.flywaydb: DEBUG
+
+bucket4j:
+  enabled: true
+  cache-to-use: jcache
+  filters:
+    - cache-name: pinsCache
+      url: ^(/api/v1/pins).*
+      http-method: POST
+      rate-limits:
+        - bandwidths:
+            - capacity: 3
+              time: 1
+              unit: minutes
+              refill-speed: interval
+
+app:
+  security:
+    admin-key: ${ADMIN_KEY}
