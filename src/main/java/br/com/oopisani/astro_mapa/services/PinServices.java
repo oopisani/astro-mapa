@@ -11,6 +11,7 @@ import org.jsoup.safety.Safelist;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.awt.print.Book;
@@ -40,7 +41,8 @@ public class PinServices {
 
     public List<PinDTO> findAll() {
         logger.info("Finding all Pins!");
-        var pins = parseListObjects(repository.findAll(), PinDTO.class);
+        var pins = parseListObjects(repository.findAll(Sort.by(Sort.Direction.ASC, "id")),
+                PinDTO.class);
         pins.forEach(this::addHateoasLinks);
         return pins;
     }

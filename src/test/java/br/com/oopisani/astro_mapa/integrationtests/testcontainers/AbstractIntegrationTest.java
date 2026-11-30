@@ -5,37 +5,33 @@ import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.core.env.ConfigurableEnvironment;
 import org.springframework.core.env.MapPropertySource;
 import org.springframework.test.context.ContextConfiguration;
-import org.testcontainers.containers.MySQLContainer;
 import org.testcontainers.lifecycle.Startables;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import java.util.Map;
 import java.util.stream.Stream;
 
-
-
 @ContextConfiguration(initializers = AbstractIntegrationTest.Initializer.class)
-
 public class AbstractIntegrationTest {
 
-    // Class Intializer
+    // Class Initializer
     static class Initializer implements ApplicationContextInitializer<ConfigurableApplicationContext> {
 
-        // Container MySQL que será utilizado durante os testes de integração.
-        static MySQLContainer<?> mysql = new MySQLContainer<>("mysql:9.1.0");
+        // Container PostgreSQL que será utilizado durante os testes de integração
+        static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:17-alpine");
 
-        // Inicializa o container MySQL.
+        // Inicializa o container PostgreSQL
         private static void startContainers() {
-            Startables.deepStart(Stream.of(mysql)).join();
+            Startables.deepStart(Stream.of(postgres)).join();
         }
 
-
-        // Cria as configurações de conexão com o MySQL.
+        // Cria as configurações de conexão com o PostgreSQL.
         // Os valores são obtidos dinamicamente nesse método, através do Testcontainer quando ele é iniciado.
         private static Map<String, String> createConnectionConfiguration() {
             return Map.of(
-                    "spring.datasource.url", mysql.getJdbcUrl(),
-                    "spring.datasource.username", mysql.getUsername(),
-                    "spring.datasource.password", mysql.getPassword()
+                    "spring.datasource.url", postgres.getJdbcUrl(),
+                    "spring.datasource.username", postgres.getUsername(),
+                    "spring.datasource.password", postgres.getPassword()
             );
         }
 
@@ -48,7 +44,7 @@ public class AbstractIntegrationTest {
             // PropertySource é uma fonte de propriedades, e o Environment pode ter várias,
             // formando uma lista de fontes.
 
-            // Inicializa o MySQL para podermos pegar suas informações de conexão.
+            // Inicializa o PostgreSQL para podermos pegar suas informações de conexão.
             startContainers();
 
             // Pega o Environment do contexto da nossa aplicação/teste.
@@ -64,7 +60,5 @@ public class AbstractIntegrationTest {
             // addFirst() coloca testcontainers no primeiro lugar da lista de PropertySources.
             environment.getPropertySources().addFirst(testcontainers);
         }
-
-
     }
 }

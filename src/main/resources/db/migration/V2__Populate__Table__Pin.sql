@@ -1,9 +1,8 @@
-INSERT INTO `pins`
-    (`id`, `latitude`, `longitude`, `name`, `location_type`, `is_safe`,
-     `easy_access`, `star_visibility`, `uap_sighting`,
-     `uap_sighting_datetime`, `significant_moment`, `created_at`)
-
-     VALUES
+INSERT INTO pins
+    (id, latitude, longitude, name, location_type, is_safe,
+     easy_access, star_visibility, uap_sighting,
+     uap_sighting_datetime, significant_moment, created_at)
+VALUES
     (1, -27.5954, -48.5480, 'Morro da Cruz', 'Morro', true,
      true, 'High', false,
      NULL, 'Foi aqui que vi a Via Láctea pela primeira vez.', '2026-10-01 20:30:00'),
@@ -27,3 +26,5 @@ INSERT INTO `pins`
     (6, -27.5800, -48.5100, 'Parque Municipal', 'Planalto', true,
      true, 'Low', false,
      NULL, NULL, '2026-10-06 20:10:00');
+
+SELECT setval(pg_get_serial_sequence('pins', 'id'), COALESCE(MAX(id), 1)) FROM pins;

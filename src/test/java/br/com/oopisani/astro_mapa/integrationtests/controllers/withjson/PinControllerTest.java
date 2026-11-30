@@ -22,6 +22,7 @@ import org.springframework.cache.CacheManager;
 import org.springframework.http.MediaType;
 
 import java.time.LocalDateTime;
+import java.util.Arrays;
 
 import static io.restassured.RestAssured.given;
 import static org.junit.jupiter.api.Assertions.*;
