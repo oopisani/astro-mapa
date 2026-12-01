@@ -49,7 +49,8 @@ bucket4j:
 app:
   security:
     admin-key: ${ADMIN_KEY}
-
+keepalive:
+  rate-ms: 3600000
 spring-doc:
   paths-to-match: /api/**/v1/**
   swagger-ui:
