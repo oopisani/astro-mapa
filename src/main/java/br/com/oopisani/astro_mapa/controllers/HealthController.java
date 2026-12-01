@@ -1,4 +1,4 @@
-package br.com.oopisani.astro_mapa.controllers.docs;
+package br.com.oopisani.astro_mapa.controllers;
 
 
 import org.springframework.http.ResponseEntity;
