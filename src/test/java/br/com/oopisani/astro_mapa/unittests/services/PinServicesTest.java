@@ -14,6 +14,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Sort;
 
 import java.awt.print.Book;
 import java.time.LocalDate;
@@ -118,13 +119,13 @@ class PinServicesTest {
         assertEquals(Long.valueOf(1L), result.getId());
         assertEquals(LocalDateTime.of(2026, 1, 1, 0, 0), result.getCreatedAt());
         assertEquals(true, result.getEasyAccess());
-        assertEquals(25D, result.getLatitude());
-        assertEquals("Praia1", result.getLocationType());
-        assertEquals(25D, result.getLongitude());
+        assertEquals(-27.6D, result.getLatitude());
+        assertEquals("Praia/Litoral", result.getLocationType());
+        assertEquals(-48.6D, result.getLongitude());
         assertEquals("Name1", result.getName());
         assertEquals(true, result.getSafe());
         assertEquals("Moment1", result.getSignificantMoment());
-        assertEquals("Visibility1", result.getStarVisibility());
+        assertEquals("Boa", result.getStarVisibility());
         assertEquals(true, result.getUapSighting());
         assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), result.getUapSightingDateTime());
     }
@@ -195,13 +196,13 @@ class PinServicesTest {
         assertEquals(Long.valueOf(1L), result.getId());
         assertEquals(LocalDateTime.of(2026, 1, 1, 0, 0), result.getCreatedAt());
         assertEquals(true, result.getEasyAccess());
-        assertEquals(25D, result.getLatitude());
-        assertEquals("Praia1", result.getLocationType());
-        assertEquals(25D, result.getLongitude());
+        assertEquals(-27.6D, result.getLatitude());
+        assertEquals("Praia/Litoral", result.getLocationType());
+        assertEquals(-48.6D, result.getLongitude());
         assertEquals("Name1", result.getName());
         assertEquals(true, result.getSafe());
         assertEquals("Moment1", result.getSignificantMoment());
-        assertEquals("Visibility1", result.getStarVisibility());
+        assertEquals("Boa", result.getStarVisibility());
         assertEquals(true, result.getUapSighting());
         assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), result.getUapSightingDateTime());
     }
@@ -289,15 +290,15 @@ class PinServicesTest {
 
             assertEquals(Long.valueOf(1L), result.getId());
 
-            assertEquals("Praia1", result.getLocationType());
+            assertEquals("Praia/Litoral", result.getLocationType());
             assertEquals(LocalDateTime.of(2026, 1, 1, 0, 0), result.getCreatedAt());
             assertEquals(true, result.getEasyAccess());
-            assertEquals(25D, result.getLatitude());
-            assertEquals(25D, result.getLongitude());
+            assertEquals(-27.6D, result.getLatitude());
+            assertEquals(-48.6D, result.getLongitude());
             assertEquals("Name1", result.getName());
             assertEquals(true, result.getSafe());
             assertEquals("Moment1", result.getSignificantMoment());
-            assertEquals("Visibility1", result.getStarVisibility());
+            assertEquals("Boa", result.getStarVisibility());
             assertEquals(true, result.getUapSighting());
             assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), result.getUapSightingDateTime());
         }
@@ -338,8 +339,9 @@ class PinServicesTest {
         @Test
         void findAll () {
             List<Pin> list = input.mockEntityList();
-            // Regra do Mock
-            when(repository.findAll()).thenReturn(list);
+            // Regra do Mock: usa any(Sort.class) porque o service busca ordenado por id (ASC)
+            when(repository.findAll(any(Sort.class))).thenReturn(list);
+
             List<PinDTO> pins = service.findAll();
 
             assertNotNull(pins);
@@ -393,13 +395,13 @@ class PinServicesTest {
             assertEquals(Long.valueOf(1L), pinOne.getId());
             assertEquals(LocalDateTime.of(2026, 1, 1, 0, 0), pinOne.getCreatedAt());
             assertEquals(true, pinOne.getEasyAccess());
-            assertEquals(25D, pinOne.getLatitude());
-            assertEquals("Praia1", pinOne.getLocationType());
-            assertEquals(25D, pinOne.getLongitude());
+            assertEquals(-27.6D, pinOne.getLatitude());
+            assertEquals("Praia/Litoral", pinOne.getLocationType());
+            assertEquals(-48.6D, pinOne.getLongitude());
             assertEquals("Name1", pinOne.getName());
             assertEquals(true, pinOne.getSafe());
             assertEquals("Moment1", pinOne.getSignificantMoment());
-            assertEquals("Visibility1", pinOne.getStarVisibility());
+            assertEquals("Boa", pinOne.getStarVisibility());
             assertEquals(true, pinOne.getUapSighting());
             assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), pinOne.getUapSightingDateTime());
 
@@ -452,13 +454,13 @@ class PinServicesTest {
             assertEquals(Long.valueOf(4L), pinFour.getId());
             assertEquals(LocalDateTime.of(2026, 1, 1, 0, 0), pinFour.getCreatedAt());
             assertEquals(true, pinFour.getEasyAccess());
-            assertEquals(25D, pinFour.getLatitude());
-            assertEquals("Praia4", pinFour.getLocationType());
-            assertEquals(25D, pinFour.getLongitude());
+            assertEquals(-27.6D, pinFour.getLatitude());
+            assertEquals("Praia/Litoral", pinFour.getLocationType());
+            assertEquals(-48.6D, pinFour.getLongitude());
             assertEquals("Name4", pinFour.getName());
             assertEquals(true, pinFour.getSafe());
             assertEquals("Moment4", pinFour.getSignificantMoment());
-            assertEquals("Visibility4", pinFour.getStarVisibility());
+            assertEquals("Boa", pinFour.getStarVisibility());
             assertEquals(true, pinFour.getUapSighting());
             assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), pinOne.getUapSightingDateTime());
 
@@ -508,13 +510,13 @@ class PinServicesTest {
             assertEquals(Long.valueOf(7L), pinSeven.getId());
             assertEquals(LocalDateTime.of(2026, 1, 1, 0, 0), pinSeven.getCreatedAt());
             assertEquals(true, pinSeven.getEasyAccess());
-            assertEquals(25D, pinSeven.getLatitude());
-            assertEquals("Praia7", pinSeven.getLocationType());
-            assertEquals(25D, pinSeven.getLongitude());
+            assertEquals(-27.6D, pinSeven.getLatitude());
+            assertEquals("Praia/Litoral", pinSeven.getLocationType());
+            assertEquals(-48.6D, pinSeven.getLongitude());
             assertEquals("Name7", pinSeven.getName());
             assertEquals(true, pinSeven.getSafe());
             assertEquals("Moment7", pinSeven.getSignificantMoment());
-            assertEquals("Visibility7", pinSeven.getStarVisibility());
+            assertEquals("Boa", pinSeven.getStarVisibility());
             assertEquals(true, pinSeven.getUapSighting());
             assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), pinSeven.getUapSightingDateTime());
         }

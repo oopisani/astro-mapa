@@ -3,6 +3,7 @@ package br.com.oopisani.astro_mapa.controllers;
 import br.com.oopisani.astro_mapa.controllers.docs.PinControllerDocs;
 import br.com.oopisani.astro_mapa.data.dto.PinDTO;
 import br.com.oopisani.astro_mapa.services.PinServices;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -52,8 +53,10 @@ public class PinController implements PinControllerDocs {
 //                    MediaType.APPLICATION_YAML_VALUE})
 
 
+    // @Valid = antes de executar a primeira linha do método create() para tudo, abre o PinDTO e confere se cada
+    // campo do JSON obedece às anotações que estão lá dentro
     @Override
-    public PinDTO create(@RequestBody PinDTO pin) {
+    public PinDTO create(@Valid @RequestBody PinDTO pin) {
         return service.create(pin);
     }
 

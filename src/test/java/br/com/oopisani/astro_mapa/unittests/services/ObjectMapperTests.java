@@ -34,13 +34,13 @@ public class ObjectMapperTests {
         assertEquals(Long.valueOf(0L), output.getId());
         assertEquals(LocalDateTime.of(2026, 1, 1, 0, 0), output.getCreatedAt());
         assertEquals(true, output.getEasyAccess());
-        assertEquals(25D, output.getLatitude());
-        assertEquals("Praia0", output.getLocationType());
-        assertEquals(25D, output.getLongitude());
+        assertEquals(-27.6D, output.getLatitude());
+        assertEquals("Praia/Litoral", output.getLocationType());
+        assertEquals(-48.6D, output.getLongitude());
         assertEquals("Name0", output.getName());
         assertEquals(true, output.getSafe());
         assertEquals("Moment0", output.getSignificantMoment());
-        assertEquals("Visibility0", output.getStarVisibility());
+        assertEquals("Boa", output.getStarVisibility());
         assertEquals(true, output.getUapSighting());
         assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), output.getUapSightingDateTime());
 
@@ -56,13 +56,13 @@ public class ObjectMapperTests {
         assertEquals(Long.valueOf(0L), outputZero.getId());
         assertEquals(LocalDateTime.of(2026, 1, 1, 0, 0), outputZero.getCreatedAt());
         assertEquals(true, outputZero.getEasyAccess());
-        assertEquals(25D, outputZero.getLatitude());
-        assertEquals("Praia0", outputZero.getLocationType());
-        assertEquals(25D, outputZero.getLongitude());
+        assertEquals(-27.6D, outputZero.getLatitude());
+        assertEquals("Praia/Litoral", outputZero.getLocationType());
+        assertEquals(-48.6D, outputZero.getLongitude());
         assertEquals("Name0", outputZero.getName());
         assertEquals(true, outputZero.getSafe());
         assertEquals("Moment0", outputZero.getSignificantMoment());
-        assertEquals("Visibility0", outputZero.getStarVisibility());
+        assertEquals("Boa", outputZero.getStarVisibility());
         assertEquals(true, outputZero.getUapSighting());
         assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), outputZero.getUapSightingDateTime());
 
@@ -71,13 +71,13 @@ public class ObjectMapperTests {
         assertEquals(Long.valueOf(7L), outputSeven.getId());
         assertEquals(LocalDateTime.of(2026, 1, 1, 0, 0), outputSeven.getCreatedAt());
         assertEquals(true, outputSeven.getEasyAccess());
-        assertEquals(25D, outputSeven.getLatitude());
-        assertEquals("Praia7", outputSeven.getLocationType());
-        assertEquals(25D, outputSeven.getLongitude());
+        assertEquals(-27.6D, outputSeven.getLatitude());
+        assertEquals("Praia/Litoral", outputSeven.getLocationType());
+        assertEquals(-48.6D, outputSeven.getLongitude());
         assertEquals("Name7", outputSeven.getName());
         assertEquals(true, outputSeven.getSafe());
         assertEquals("Moment7", outputSeven.getSignificantMoment());
-        assertEquals("Visibility7", outputSeven.getStarVisibility());
+        assertEquals("Boa", outputSeven.getStarVisibility());
         assertEquals(true, outputSeven.getUapSighting());
         assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), outputSeven.getUapSightingDateTime());
 
@@ -87,13 +87,13 @@ public class ObjectMapperTests {
         assertEquals(Long.valueOf(12L), outputTwelve.getId());
         assertEquals(LocalDateTime.of(2026, 1, 1, 0, 0), outputTwelve.getCreatedAt());
         assertEquals(true, outputTwelve.getEasyAccess());
-        assertEquals(25D, outputTwelve.getLatitude());
-        assertEquals("Praia12", outputTwelve.getLocationType());
-        assertEquals(25D, outputTwelve.getLongitude());
+        assertEquals(-27.6D, outputTwelve.getLatitude());
+        assertEquals("Praia/Litoral", outputTwelve.getLocationType());
+        assertEquals(-48.6D, outputTwelve.getLongitude());
         assertEquals("Name12", outputTwelve.getName());
         assertEquals(true, outputTwelve.getSafe());
         assertEquals("Moment12", outputTwelve.getSignificantMoment());
-        assertEquals("Visibility12", outputTwelve.getStarVisibility());
+        assertEquals("Boa", outputTwelve.getStarVisibility());
         assertEquals(true, outputTwelve.getUapSighting());
         assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), outputTwelve.getUapSightingDateTime());
     }
@@ -106,13 +106,13 @@ public class ObjectMapperTests {
         assertEquals(Long.valueOf(0L), output.getId());
         assertEquals(LocalDateTime.of(2026, 1, 1, 0, 0), output.getCreatedAt());
         assertEquals(true, output.getEasyAccess());
-        assertEquals(25D, output.getLatitude());
-        assertEquals("Praia0", output.getLocationType());
-        assertEquals(25D, output.getLongitude());
+        assertEquals(-27.6D, output.getLatitude());
+        assertEquals("Praia/Litoral", output.getLocationType());
+        assertEquals(-48.6D, output.getLongitude());
         assertEquals("Name0", output.getName());
         assertEquals(true, output.getSafe());
         assertEquals("Moment0", output.getSignificantMoment());
-        assertEquals("Visibility0", output.getStarVisibility());
+        assertEquals("Boa", output.getStarVisibility());
         assertEquals(true, output.getUapSighting());
         assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), output.getUapSightingDateTime());
     }
@@ -127,13 +127,13 @@ public class ObjectMapperTests {
         assertEquals(Long.valueOf(0L), outputZero.getId());
         assertEquals(LocalDateTime.of(2026, 1, 1, 0, 0), outputZero.getCreatedAt());
         assertEquals(true, outputZero.getEasyAccess());
-        assertEquals(25D, outputZero.getLatitude());
-        assertEquals("Praia0", outputZero.getLocationType());
-        assertEquals(25D, outputZero.getLongitude());
+        assertEquals(-27.6D, outputZero.getLatitude());
+        assertEquals("Praia/Litoral", outputZero.getLocationType());
+        assertEquals(-48.6D, outputZero.getLongitude());
         assertEquals("Name0", outputZero.getName());
         assertEquals(true, outputZero.getSafe());
         assertEquals("Moment0", outputZero.getSignificantMoment());
-        assertEquals("Visibility0", outputZero.getStarVisibility());
+        assertEquals("Boa", outputZero.getStarVisibility());
         assertEquals(true, outputZero.getUapSighting());
         assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), outputZero.getUapSightingDateTime());
 
@@ -142,13 +142,13 @@ public class ObjectMapperTests {
         assertEquals(Long.valueOf(7L), outputSeven.getId());
         assertEquals(LocalDateTime.of(2026, 1, 1, 0, 0), outputSeven.getCreatedAt());
         assertEquals(true, outputSeven.getEasyAccess());
-        assertEquals(25D, outputSeven.getLatitude());
-        assertEquals("Praia7", outputSeven.getLocationType());
-        assertEquals(25D, outputSeven.getLongitude());
+        assertEquals(-27.6D, outputSeven.getLatitude());
+        assertEquals("Praia/Litoral", outputSeven.getLocationType());
+        assertEquals(-48.6D, outputSeven.getLongitude());
         assertEquals("Name7", outputSeven.getName());
         assertEquals(true, outputSeven.getSafe());
         assertEquals("Moment7", outputSeven.getSignificantMoment());
-        assertEquals("Visibility7", outputSeven.getStarVisibility());
+        assertEquals("Boa", outputSeven.getStarVisibility());
         assertEquals(true, outputSeven.getUapSighting());
         assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), outputSeven.getUapSightingDateTime());
 
@@ -157,13 +157,13 @@ public class ObjectMapperTests {
         assertEquals(Long.valueOf(12L), outputTwelve.getId());
         assertEquals(LocalDateTime.of(2026, 1, 1, 0, 0), outputTwelve.getCreatedAt());
         assertEquals(true, outputTwelve.getEasyAccess());
-        assertEquals(25D, outputTwelve.getLatitude());
-        assertEquals("Praia12", outputTwelve.getLocationType());
-        assertEquals(25D, outputTwelve.getLongitude());
+        assertEquals(-27.6D, outputTwelve.getLatitude());
+        assertEquals("Praia/Litoral", outputTwelve.getLocationType());
+        assertEquals(-48.6D, outputTwelve.getLongitude());
         assertEquals("Name12", outputTwelve.getName());
         assertEquals(true, outputTwelve.getSafe());
         assertEquals("Moment12", outputTwelve.getSignificantMoment());
-        assertEquals("Visibility12", outputTwelve.getStarVisibility());
+        assertEquals("Boa", outputTwelve.getStarVisibility());
         assertEquals(true, outputTwelve.getUapSighting());
         assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), outputTwelve.getUapSightingDateTime());
     }

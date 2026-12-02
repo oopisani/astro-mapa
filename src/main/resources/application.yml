@@ -1,3 +1,6 @@
+server:
+  forward-headers-strategy: framework
+
 spring:
   application:
     name: astro-mapa
@@ -37,12 +40,14 @@ bucket4j:
   cache-to-use: jcache
   filters:
     - cache-name: pinsCache
+      filter-order: 10
       url: ^(/api/v1/pins).*
-      http-method: POST
       rate-limits:
-        - bandwidths:
+        - cache-key: getRemoteAddr()
+          execute-condition: "getMethod().equalsIgnoreCase('POST')"
+          bandwidths:
             - capacity: 3
-              time: 1
+              time: 3
               unit: minutes
               refill-speed: interval
 

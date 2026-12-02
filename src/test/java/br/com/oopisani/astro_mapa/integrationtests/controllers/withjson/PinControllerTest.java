@@ -101,6 +101,7 @@ public class PinControllerTest extends AbstractIntegrationTest {
         assertNotNull(createdPin.getId());
         assertNotNull(createdPin.getLocationType());
         assertNotNull(createdPin.getLongitude());
+        assertNotNull(createdPin.getLatitude());
         assertNotNull(createdPin.getName());
         assertNotNull(createdPin.getSafe());
         assertNotNull(createdPin.getSignificantMoment());
@@ -109,12 +110,13 @@ public class PinControllerTest extends AbstractIntegrationTest {
         assertTrue(createdPin.getId() > 0);
 
         assertEquals(Long.valueOf(1L), createdPin.getId());
-        assertEquals("Praia1", createdPin.getLocationType());
-        assertEquals(25D, createdPin.getLongitude());
+        assertEquals("Praia/Litoral", createdPin.getLocationType());
+        assertEquals(-27.6D, createdPin.getLatitude());
+        assertEquals(-48.6D, createdPin.getLongitude());
         assertEquals("Name1", createdPin.getName());
         assertEquals(true, createdPin.getSafe());
         assertEquals("Moment1", createdPin.getSignificantMoment());
-        assertEquals("Visibility1", createdPin.getStarVisibility());
+        assertEquals("Boa", createdPin.getStarVisibility());
         assertEquals(true, createdPin.getUapSighting());
         assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), createdPin.getUapSightingDateTime());
     }
@@ -178,6 +180,7 @@ public class PinControllerTest extends AbstractIntegrationTest {
         assertNotNull(createdPin.getId());
         assertNotNull(createdPin.getLocationType());
         assertNotNull(createdPin.getLongitude());
+        assertNotNull(createdPin.getLatitude());
         assertNotNull(createdPin.getName());
         assertNotNull(createdPin.getSafe());
         assertNotNull(createdPin.getSignificantMoment());
@@ -186,12 +189,13 @@ public class PinControllerTest extends AbstractIntegrationTest {
         assertTrue(createdPin.getId() > 0);
 
         assertEquals(Long.valueOf(1L), createdPin.getId());
-        assertEquals("Praia1", createdPin.getLocationType());
-        assertEquals(25D, createdPin.getLongitude());
+        assertEquals("Praia/Litoral", createdPin.getLocationType());
+        assertEquals(-27.6D, createdPin.getLatitude());
+        assertEquals(-48.6D, createdPin.getLongitude());
         assertEquals("Name1", createdPin.getName());
         assertEquals(true, createdPin.getSafe());
         assertEquals("Moment1", createdPin.getSignificantMoment());
-        assertEquals("Visibility1", createdPin.getStarVisibility());
+        assertEquals("Boa", createdPin.getStarVisibility());
         assertEquals(true, createdPin.getUapSighting());
         assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), createdPin.getUapSightingDateTime());
     }
@@ -225,7 +229,7 @@ public class PinControllerTest extends AbstractIntegrationTest {
     void update() throws JsonProcessingException {
 
         pin.setName("Name2");
-        pin.setLocationType("Montanha");
+        pin.setLocationType("Montanha/Serra");
 
         specification = new RequestSpecBuilder()
                 .addHeader(TestConfigs.HEADER_PARAM_ORIGIN, TestConfigs.ORIGIN_GITHUB)
@@ -251,12 +255,13 @@ public class PinControllerTest extends AbstractIntegrationTest {
         pin = updatedPin;
 
         assertEquals(Long.valueOf(1L), updatedPin.getId());
-        assertEquals("Montanha", updatedPin.getLocationType());
-        assertEquals(25D, updatedPin.getLongitude());
+        assertEquals("Montanha/Serra", updatedPin.getLocationType());
+        assertEquals(-27.6D, updatedPin.getLatitude());
+        assertEquals(-48.6D, updatedPin.getLongitude());
         assertEquals("Name2", updatedPin.getName());
         assertEquals(true, updatedPin.getSafe());
         assertEquals("Moment1", updatedPin.getSignificantMoment());
-        assertEquals("Visibility1", updatedPin.getStarVisibility());
+        assertEquals("Boa", updatedPin.getStarVisibility());
         assertEquals(true, updatedPin.getUapSighting());
         assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), updatedPin.getUapSightingDateTime());
     }
@@ -313,7 +318,7 @@ public class PinControllerTest extends AbstractIntegrationTest {
         assertNotNull(foundPin.getId());
         assertEquals(pin.getId(), foundPin.getId());
         assertEquals("Name2", foundPin.getName());
-        assertEquals("Montanha", foundPin.getLocationType());
+        assertEquals("Montanha/Serra", foundPin.getLocationType());
     }
 
 

@@ -41,14 +41,17 @@ public class MockPin {
         // seta atributos
         pin.setId(number.longValue());
         pin.setCreatedAt(LocalDateTime.of(2026, 1, 1, 0, 0));
-        pin.setLatitude((25D));
+        // alterado: dentro do Brasil (-33.75 a 5.27)
+        pin.setLatitude((-27.6D));
         pin.setEasyAccess(true);
-        pin.setLocationType("Praia" + number);
-        pin.setLongitude((25D));
+        // alterado: sem "+ number", valor exato do @Pattern
+        pin.setLocationType("Praia/Litoral");
+        pin.setLongitude((-48.6D));
         pin.setName("Name" + number);
         pin.setSafe(true);
         pin.setSignificantMoment("Moment" + number);
-        pin.setStarVisibility("Visibility" + number);
+        // alterado: sem "+ number", valor exato do @Pattern
+        pin.setStarVisibility("Boa");
         pin.setUapSighting(true);
         pin.setUapSightingDateTime(LocalDateTime.of(2026, 11, 6, 0, 0));
         return pin;
@@ -61,14 +64,15 @@ public class MockPin {
         pin.setId(number.longValue());
         // CREATEDAT, EASYACESS, LATITUDE = REPOR NOS OUTROS.
         pin.setCreatedAt(LocalDateTime.of(2026, 1, 1, 0, 0));
-        pin.setLocationType("Praia" + number);
-        pin.setLatitude((25D));
-        pin.setLongitude((25D));
+        // alterado: sem "+ number", valor exato do @Pattern
+        pin.setLocationType("Praia/Litoral");
+        pin.setLatitude((-27.6D));
+        pin.setLongitude((-48.6D));
         pin.setEasyAccess(true);
         pin.setName("Name" + number);
         pin.setSafe(true);
         pin.setSignificantMoment("Moment" + number);
-        pin.setStarVisibility("Visibility" + number);
+        pin.setStarVisibility("Boa");
         pin.setUapSighting(true);
         pin.setUapSightingDateTime(LocalDateTime.of(2026, 11, 6, 0, 0));
         return pin;

@@ -15,6 +15,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.awt.print.Book;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import static br.com.oopisani.astro_mapa.mapper.ObjectMapper.parseListObjects;
@@ -41,6 +42,7 @@ public class PinServices {
 
     public List<PinDTO> findAll() {
         logger.info("Finding all Pins!");
+        // // Ordena por ID crescente para garantir ordem determinística no retorno do PostgreSQL
         var pins = parseListObjects(repository.findAll(Sort.by(Sort.Direction.ASC, "id")),
                 PinDTO.class);
         pins.forEach(this::addHateoasLinks);
@@ -63,6 +65,9 @@ public class PinServices {
 
         var entity = parseObject(pin, Pin.class);
 
+        // Necessário para proteger de curls que passem ID no JSON e acabem fazendo update
+        entity.setId(null);
+        entity.setCreatedAt(LocalDateTime.now());
         entity.setName(sanitize(entity.getName()));
         entity.setSignificantMoment(sanitize(entity.getSignificantMoment()));
 

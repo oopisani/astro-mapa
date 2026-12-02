@@ -1,12 +1,21 @@
 package br.com.oopisani.astro_mapa.config;
-import br.com.oopisani.astro_mapa.security.AdminSecurityInterceptor;
+
+import java.util.Arrays;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.MediaType;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.springframework.web.filter.CorsFilter;
 import org.springframework.web.servlet.config.annotation.ContentNegotiationConfigurer;
-import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+import br.com.oopisani.astro_mapa.security.AdminSecurityInterceptor; // ajuste o pacote do interceptor se necessário
 
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
@@ -14,11 +23,9 @@ public class WebConfig implements WebMvcConfigurer {
     // Evita que a aplicação quebre na inicialização caso a propriedade de CORS
     // não esteja definida no application.yml (fallback de segurança)
     @Value("${cors.allowed-origins:default}")
-    // ${cors.originPatterns:default}: procura a propriedade cors.originPatterns; se ela não existir, usa o texto literal default.
-    private String corsAllowedOrigins= "";
+    private String corsAllowedOrigins = "";
 
     private final AdminSecurityInterceptor adminInterceptor;
-
 
     public WebConfig(AdminSecurityInterceptor adminInterceptor) {
         this.adminInterceptor = adminInterceptor;
@@ -26,13 +33,9 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void configureContentNegotiation(ContentNegotiationConfigurer configurer) {
-
-        // VIA HEADER PARAM http://localhost:8080/api/person/v1/2
-
         // não usar parâmetro da URL para decidir o formato (?mediaType=json, por exemplo)
         configurer.favorParameter(false)
-//                .parameterName("mediaType")
-                // considerar o header Accept. Ele considera o que o cliente pediu no Accept antes de aplicar o nosso defaultContentType.
+                // considerar o header Accept antes de aplicar o defaultContentType
                 .ignoreAcceptHeader(false)
                 .useRegisteredExtensionsOnly(false)
                 // se nenhuma preferência for informada, usar JSON
@@ -41,28 +44,33 @@ public class WebConfig implements WebMvcConfigurer {
                 .mediaType("json", MediaType.APPLICATION_JSON)
                 // registra xml como application/xml
                 .mediaType("xml", MediaType.APPLICATION_XML);
-
     }
 
-    @Override
-    public void addCorsMappings(CorsRegistry registry) {
-        // "Splita" o originPatterns do application.yaml em um array de strings
-        var allowedOrigins = corsAllowedOrigins.split(",");
-        registry.addMapping("/**")
-                .allowedOrigins(allowedOrigins)
+    // Roda na camada de filtros (ordem 0) antes do Bucket4j (filter-order: 10),
+    // garantindo que respostas 429 também recebam os cabeçalhos de CORS
+    @Bean
+    @Order(0)
+    public CorsFilter corsFilter() {
+        List<String> allowedOrigins = Arrays.stream(corsAllowedOrigins.split(","))
+                .map(String::trim)
+                .toList();
 
-                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH")
+        CorsConfiguration config = new CorsConfiguration();
+        config.setAllowedOrigins(allowedOrigins);
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
+        config.setAllowedHeaders(List.of("*"));
+        config.setExposedHeaders(List.of("X-Rate-Limit-Remaining", "X-Rate-Limit-Retry-After-Seconds"));
+        config.setAllowCredentials(true);
 
-                .allowedHeaders("*")
-
-                .allowCredentials(true);
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", config);
+        return new CorsFilter(source);
     }
 
-    // O código novo que avisa o Spring para usar o segurança
+    // Avisa o Spring para usar o interceptor de segurança nas rotas de pins
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(adminInterceptor)
                 .addPathPatterns("/api/v1/pins", "/api/v1/pins/**");
     }
 }
-

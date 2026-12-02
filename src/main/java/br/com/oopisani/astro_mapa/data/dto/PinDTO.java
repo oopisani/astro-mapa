@@ -1,9 +1,11 @@
 package br.com.oopisani.astro_mapa.data.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Column;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.*;
 import org.springframework.hateoas.RepresentationModel;
 
 import java.io.Serializable;
@@ -12,15 +14,33 @@ import java.util.Objects;
 
 public class PinDTO extends RepresentationModel<PinDTO> implements Serializable {
     private Long id;
+    @NotNull(message = "A latitude é obrigatória.")
+    @DecimalMin(value = "-33.75", message = "Latitude fora dos limites do Brasil.")
+    @DecimalMax(value = "5.27", message = "Latitude fora dos limites do Brasil.")
     private Double latitude;
+    @NotNull(message = "A longitude é obrigatória.")
+    @DecimalMin(value = "-73.99", message = "Longitude fora dos limites do Brasil.")
+    @DecimalMax(value = "-28.84", message = "Longitude fora dos limites do Brasil.")
     private Double longitude;
+    @Size(max = 80, message = "O nome deve ter no máximo 80 caracteres.")
     private String name;
+    @NotBlank(message = "O tipo de localização é obrigatório.")
+    @Pattern(
+            regexp = "Morro|Planície|Planalto|Montanha/Serra|Vale|Praia/Litoral|Mirante|Campo Aberto|Área Urbana|Outro",
+            message = "Tipo de localização inválido."
+    )
     private String locationType;
     private Boolean isSafe;
     private Boolean easyAccess;
+    @NotBlank(message = "A visibilidade das estrelas é obrigatória.")
+    @Pattern(
+            regexp = "Excelente|Boa|Moderada|Baixa|Muito Baixa|Não sei informar",
+            message = "Visibilidade das estrelas inválida."
+    )
     private String starVisibility;
     private Boolean uapSighting;
     private LocalDateTime uapSightingDateTime;
+    @Size(max = 300, message = "O momento significante deve ter no máximo 300 caracteres.")
     private String significantMoment;
     private LocalDateTime createdAt;
 
@@ -48,10 +68,12 @@ public class PinDTO extends RepresentationModel<PinDTO> implements Serializable 
         this.id = id;
     }
 
+    @JsonProperty("isSafe")
     public Boolean getSafe() {
         return isSafe;
     }
 
+    @JsonProperty("isSafe")
     public void setSafe(Boolean safe) {
         isSafe = safe;
     }
