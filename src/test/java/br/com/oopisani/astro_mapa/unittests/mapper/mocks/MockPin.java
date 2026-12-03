@@ -9,6 +9,8 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 public class MockPin {
 
     public Pin mockEntity() {
@@ -53,6 +55,7 @@ public class MockPin {
         // alterado: sem "+ number", valor exato do @Pattern
         pin.setStarVisibility("Boa");
         pin.setUapSighting(true);
+        pin.setObservedAt(LocalDateTime.of(2026, 1, 2, 4, 0));
         pin.setUapSightingDateTime(LocalDateTime.of(2026, 11, 6, 0, 0));
         return pin;
     }
@@ -63,7 +66,6 @@ public class MockPin {
         // seta atributos
         pin.setId(number.longValue());
         // CREATEDAT, EASYACESS, LATITUDE = REPOR NOS OUTROS.
-        pin.setCreatedAt(LocalDateTime.of(2026, 1, 1, 0, 0));
         // alterado: sem "+ number", valor exato do @Pattern
         pin.setLocationType("Praia/Litoral");
         pin.setLatitude((-27.6D));
@@ -74,6 +76,7 @@ public class MockPin {
         pin.setSignificantMoment("Moment" + number);
         pin.setStarVisibility("Boa");
         pin.setUapSighting(true);
+        pin.setObservedAt(LocalDateTime.of(2026, 1, 2, 4, 0));
         pin.setUapSightingDateTime(LocalDateTime.of(2026, 11, 6, 0, 0));
         return pin;
     }

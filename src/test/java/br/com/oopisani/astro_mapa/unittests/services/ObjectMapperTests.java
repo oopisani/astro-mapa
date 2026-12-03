@@ -43,6 +43,7 @@ public class ObjectMapperTests {
         assertEquals("Boa", output.getStarVisibility());
         assertEquals(true, output.getUapSighting());
         assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), output.getUapSightingDateTime());
+        assertEquals(LocalDateTime.of(2026, 1, 2, 4, 0), output.getObservedAt());
 
 
     }
@@ -65,6 +66,7 @@ public class ObjectMapperTests {
         assertEquals("Boa", outputZero.getStarVisibility());
         assertEquals(true, outputZero.getUapSighting());
         assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), outputZero.getUapSightingDateTime());
+        assertEquals(LocalDateTime.of(2026, 1, 2, 4, 0), outputZero.getObservedAt());
 
         PinDTO outputSeven = outputList.get(7);
 
@@ -80,6 +82,7 @@ public class ObjectMapperTests {
         assertEquals("Boa", outputSeven.getStarVisibility());
         assertEquals(true, outputSeven.getUapSighting());
         assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), outputSeven.getUapSightingDateTime());
+        assertEquals(LocalDateTime.of(2026, 1, 2, 4, 0), outputSeven.getObservedAt());
 
 
         PinDTO outputTwelve = outputList.get(12);
@@ -96,6 +99,7 @@ public class ObjectMapperTests {
         assertEquals("Boa", outputTwelve.getStarVisibility());
         assertEquals(true, outputTwelve.getUapSighting());
         assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), outputTwelve.getUapSightingDateTime());
+        assertEquals(LocalDateTime.of(2026, 1, 2, 4, 0), outputTwelve.getObservedAt());
     }
 
     // DTO PARA ENTIDADE
@@ -115,6 +119,7 @@ public class ObjectMapperTests {
         assertEquals("Boa", output.getStarVisibility());
         assertEquals(true, output.getUapSighting());
         assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), output.getUapSightingDateTime());
+        assertEquals(LocalDateTime.of(2026, 1, 2, 4, 0), output.getObservedAt());
     }
 
     // DTO LISTA PARA ENTIDADE
@@ -136,6 +141,7 @@ public class ObjectMapperTests {
         assertEquals("Boa", outputZero.getStarVisibility());
         assertEquals(true, outputZero.getUapSighting());
         assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), outputZero.getUapSightingDateTime());
+        assertEquals(LocalDateTime.of(2026, 1, 2, 4, 0), outputZero.getObservedAt());
 
         Pin outputSeven = outputList.get(7);
 
@@ -151,6 +157,7 @@ public class ObjectMapperTests {
         assertEquals("Boa", outputSeven.getStarVisibility());
         assertEquals(true, outputSeven.getUapSighting());
         assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), outputSeven.getUapSightingDateTime());
+        assertEquals(LocalDateTime.of(2026, 1, 2, 4, 0), outputSeven.getObservedAt());
 
         Pin outputTwelve = outputList.get(12);
 
@@ -166,5 +173,6 @@ public class ObjectMapperTests {
         assertEquals("Boa", outputTwelve.getStarVisibility());
         assertEquals(true, outputTwelve.getUapSighting());
         assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), outputTwelve.getUapSightingDateTime());
+        assertEquals(LocalDateTime.of(2026, 1, 2, 4, 0), outputTwelve.getObservedAt());
     }
 }

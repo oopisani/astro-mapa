@@ -3,6 +3,7 @@ package br.com.oopisani.astro_mapa.model;
 import jakarta.persistence.*;
 
 import java.io.Serializable;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.Objects;
@@ -50,6 +51,9 @@ public class Pin implements Serializable {
     @Column(name = "significant_moment", columnDefinition = "TEXT")
     private String significantMoment;
 
+    @Column(name = "observed_at")
+    private LocalDateTime observedAt;
+
 //    @Column(name = "bortle_level")
 //    private Integer bortleLevel;
 
@@ -57,6 +61,13 @@ public class Pin implements Serializable {
     private LocalDateTime createdAt;
 
     public Pin() {
+    }
+
+    public LocalDateTime getObservedAt() {
+        return observedAt;
+    }
+    public void setObservedAt(LocalDateTime observedAt) {
+        this.observedAt = observedAt;
     }
 
     public LocalDateTime getCreatedAt() {

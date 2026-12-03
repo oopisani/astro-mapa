@@ -43,7 +43,15 @@ public class PinDTO extends RepresentationModel<PinDTO> implements Serializable 
     @Size(max = 300, message = "O momento significante deve ter no máximo 300 caracteres.")
     private String significantMoment;
     private LocalDateTime createdAt;
+    private LocalDateTime observedAt;
 
+
+    public LocalDateTime getObservedAt() {
+        return observedAt;
+    }
+    public void setObservedAt(LocalDateTime observedAt) {
+        this.observedAt = observedAt;
+    }
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }

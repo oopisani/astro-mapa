@@ -128,6 +128,7 @@ class PinServicesTest {
         assertEquals("Boa", result.getStarVisibility());
         assertEquals(true, result.getUapSighting());
         assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), result.getUapSightingDateTime());
+        assertEquals(LocalDateTime.of(2026, 1, 2, 4, 0), result.getObservedAt());
     }
 
     @Test
@@ -205,6 +206,7 @@ class PinServicesTest {
         assertEquals("Boa", result.getStarVisibility());
         assertEquals(true, result.getUapSighting());
         assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), result.getUapSightingDateTime());
+        assertEquals(LocalDateTime.of(2026, 1, 2, 4, 0), result.getObservedAt());
     }
 
         @Test
@@ -301,6 +303,8 @@ class PinServicesTest {
             assertEquals("Boa", result.getStarVisibility());
             assertEquals(true, result.getUapSighting());
             assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), result.getUapSightingDateTime());
+            assertEquals(LocalDateTime.of(2026, 1, 2, 4, 0), result.getObservedAt());
+
         }
 
 
@@ -404,6 +408,8 @@ class PinServicesTest {
             assertEquals("Boa", pinOne.getStarVisibility());
             assertEquals(true, pinOne.getUapSighting());
             assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), pinOne.getUapSightingDateTime());
+            assertEquals(LocalDateTime.of(2026, 1, 2, 4, 0), pinOne.getObservedAt());
+
 
 
             var pinFour = pins.get(4);
@@ -463,6 +469,8 @@ class PinServicesTest {
             assertEquals("Boa", pinFour.getStarVisibility());
             assertEquals(true, pinFour.getUapSighting());
             assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), pinOne.getUapSightingDateTime());
+            assertEquals(LocalDateTime.of(2026, 1, 2, 4, 0), pinOne.getObservedAt());
+
 
             var pinSeven = pins.get(7);
 
@@ -519,5 +527,7 @@ class PinServicesTest {
             assertEquals("Boa", pinSeven.getStarVisibility());
             assertEquals(true, pinSeven.getUapSighting());
             assertEquals(LocalDateTime.of(2026, 11, 6, 0, 0), pinSeven.getUapSightingDateTime());
+            assertEquals(LocalDateTime.of(2026, 1, 2, 4, 0), pinSeven.getObservedAt());
+
         }
     }
