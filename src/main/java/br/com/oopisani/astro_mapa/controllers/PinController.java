@@ -2,6 +2,7 @@ package br.com.oopisani.astro_mapa.controllers;
 
 import br.com.oopisani.astro_mapa.controllers.docs.PinControllerDocs;
 import br.com.oopisani.astro_mapa.data.dto.PinDTO;
+import br.com.oopisani.astro_mapa.exception.RequiredObjectIsNullException;
 import br.com.oopisani.astro_mapa.services.PinServices;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -71,7 +72,13 @@ public class PinController implements PinControllerDocs {
 
 
     @Override
-    public PinDTO update(@RequestBody PinDTO pin) {
+    public PinDTO update(@Valid @RequestBody PinDTO pin) {
+        // Como no PUT o id não vai na URL e sim dentro do JSON, garantimos que se alguém
+        // mandar JSON sem id, ele não quebre!
+        if (pin.getId() == null) {
+            throw new RequiredObjectIsNullException();
+
+        }
         return service.update(pin);
     }
 

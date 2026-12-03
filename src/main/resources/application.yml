@@ -9,6 +9,8 @@ spring:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/AstroMapa-LOCAL?options=-c%20TimeZone=UTC}
     username: ${DB_USER}
     password: ${DB_PASS}
+    hikari:
+      maximum-pool-size: 5
   jpa:
     hibernate:
       ddl-auto: none
@@ -33,7 +35,7 @@ cors:
 logging:
   level:
     root: INFO
-    org.flywaydb: DEBUG
+    org.flywaydb: INFO
 
 bucket4j:
   enabled: true
@@ -56,7 +58,3 @@ app:
     admin-key: ${ADMIN_KEY}
 keepalive:
   rate-ms: 3600000
-spring-doc:
-  paths-to-match: /api/**/v1/**
-  swagger-ui:
-    use-root-path: true

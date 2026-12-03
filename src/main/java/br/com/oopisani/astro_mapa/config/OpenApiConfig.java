@@ -29,7 +29,7 @@ public class OpenApiConfig {
                         )
                 )
                 .components(new Components()
-                        .addSecuritySchemes("X-API-KEY", new SecurityScheme()
+                        .addSecuritySchemes("AdminKey", new SecurityScheme()
                                 .type(SecurityScheme.Type.APIKEY)
                                 .in(SecurityScheme.In.HEADER)
                                 .name("X-API-KEY")

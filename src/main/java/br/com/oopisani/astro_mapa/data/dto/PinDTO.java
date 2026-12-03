@@ -1,5 +1,6 @@
 package br.com.oopisani.astro_mapa.data.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Column;
 import jakarta.persistence.GeneratedValue;
@@ -24,7 +25,6 @@ public class PinDTO extends RepresentationModel<PinDTO> implements Serializable 
     private Double longitude;
     @Size(max = 80, message = "O nome deve ter no máximo 80 caracteres.")
     private String name;
-    @NotBlank(message = "O tipo de localização é obrigatório.")
     @Pattern(
             regexp = "Morro|Planície|Planalto|Montanha/Serra|Vale|Praia/Litoral|Mirante|Campo Aberto|Área Urbana|Outro",
             message = "Tipo de localização inválido."
@@ -45,6 +45,17 @@ public class PinDTO extends RepresentationModel<PinDTO> implements Serializable 
     private LocalDateTime createdAt;
     private LocalDateTime observedAt;
 
+
+    // Impede informar uma data de avistamento quando não houve confirmação de UAP.
+    // Se o método retornar true, a validação passa e a mensagem não aparece.
+    // Se o método retornar false, a validação falha e a mensagem aparece.
+    @JsonIgnore
+    @AssertTrue(message = "A data do avistamento deve ser informada somente quando houver avistamento de UAP.")
+    public boolean isUapDateConsistent() {
+        return Boolean.TRUE.equals(uapSighting)
+                ? uapSightingDateTime != null
+                : uapSightingDateTime == null;
+    }
 
     public LocalDateTime getObservedAt() {
         return observedAt;

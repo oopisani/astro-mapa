@@ -121,7 +121,7 @@ public interface PinControllerDocs {
                     @ApiResponse(description = "Internal Server Error", responseCode = "500", content = @Content)
             }
     )
-    PinDTO update(@RequestBody PinDTO pin);
+    PinDTO update(@Valid @RequestBody PinDTO pin);
 
     //"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
