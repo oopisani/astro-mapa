@@ -15,6 +15,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.awt.print.Book;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -67,7 +68,7 @@ public class PinServices {
 
         // Necessário para proteger de curls que passem ID no JSON e acabem fazendo update
         entity.setId(null);
-        entity.setCreatedAt(LocalDateTime.now());
+        entity.setCreatedAt(Instant.now());
         entity.setName(sanitize(entity.getName()));
         entity.setSignificantMoment(sanitize(entity.getSignificantMoment()));
 

@@ -10,7 +10,7 @@ import jakarta.validation.constraints.*;
 import org.springframework.hateoas.RepresentationModel;
 
 import java.io.Serializable;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.Objects;
 
 public class PinDTO extends RepresentationModel<PinDTO> implements Serializable {
@@ -39,11 +39,11 @@ public class PinDTO extends RepresentationModel<PinDTO> implements Serializable 
     )
     private String starVisibility;
     private Boolean uapSighting;
-    private LocalDateTime uapSightingDateTime;
+    private Instant uapSightingDateTime;
     @Size(max = 300, message = "O momento significante deve ter no máximo 300 caracteres.")
     private String significantMoment;
-    private LocalDateTime createdAt;
-    private LocalDateTime observedAt;
+    private Instant createdAt;
+    private Instant observedAt;
 
 
     // Impede informar uma data de avistamento quando não houve confirmação de UAP.
@@ -57,17 +57,17 @@ public class PinDTO extends RepresentationModel<PinDTO> implements Serializable 
                 : uapSightingDateTime == null;
     }
 
-    public LocalDateTime getObservedAt() {
+    public Instant getObservedAt() {
         return observedAt;
     }
-    public void setObservedAt(LocalDateTime observedAt) {
+    public void setObservedAt(Instant observedAt) {
         this.observedAt = observedAt;
     }
-    public LocalDateTime getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(LocalDateTime createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 
@@ -153,11 +153,11 @@ public class PinDTO extends RepresentationModel<PinDTO> implements Serializable 
         this.uapSighting = uapSighting;
     }
 
-    public LocalDateTime getUapSightingDateTime() {
+    public Instant getUapSightingDateTime() {
         return uapSightingDateTime;
     }
 
-    public void setUapSightingDateTime(LocalDateTime uapSightingDateTime) {
+    public void setUapSightingDateTime(Instant uapSightingDateTime) {
         this.uapSightingDateTime = uapSightingDateTime;
     }
 

@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 
 import java.io.Serializable;
 import java.time.Instant;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.Date;
 import java.util.Objects;
 
@@ -46,35 +46,35 @@ public class Pin implements Serializable {
     private Boolean uapSighting; // Yes or No, if Yes, When?
 
     @Column(name = "uap_sighting_datetime")
-    private LocalDateTime uapSightingDateTime; // Import from java.time.LocalDateTime
+    private Instant uapSightingDateTime; // Import from java.time.Instant
 
     @Column(name = "significant_moment", columnDefinition = "TEXT")
     private String significantMoment;
 
     @Column(name = "observed_at")
-    private LocalDateTime observedAt;
+    private Instant observedAt;
 
 //    @Column(name = "bortle_level")
 //    private Integer bortleLevel;
 
     @Column(name = "created_at", nullable = false, updatable = false)
-    private LocalDateTime createdAt;
+    private Instant createdAt;
 
     public Pin() {
     }
 
-    public LocalDateTime getObservedAt() {
+    public Instant getObservedAt() {
         return observedAt;
     }
-    public void setObservedAt(LocalDateTime observedAt) {
+    public void setObservedAt(Instant observedAt) {
         this.observedAt = observedAt;
     }
 
-    public LocalDateTime getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(LocalDateTime createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 
@@ -158,11 +158,11 @@ public class Pin implements Serializable {
         this.uapSighting = uapSighting;
     }
 
-    public LocalDateTime getUapSightingDateTime() {
+    public Instant getUapSightingDateTime() {
         return uapSightingDateTime;
     }
 
-    public void setUapSightingDateTime(LocalDateTime uapSightingDateTime) {
+    public void setUapSightingDateTime(Instant uapSightingDateTime) {
         this.uapSightingDateTime = uapSightingDateTime;
     }
 
